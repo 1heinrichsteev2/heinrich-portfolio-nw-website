@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
 const WEBSITES = [
@@ -13,6 +13,8 @@ const styles = ".web-experiences{position:relative;padding:clamp(5rem,10vw,9rem)
 ".web-experiences__head{margin-bottom:2.5rem}.web-experiences__title{max-width:11ch;margin:.65rem 0 0}.web-experiences__note{max-width:30rem;color:rgba(246,245,241,.58)}"+
 ".web-experiences__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;perspective:1100px}"+
 ".site-card{contain:layout paint;--site-accent:#f4b400;position:relative;display:flex;flex-direction:column;min-width:0;padding:.65rem;border:1px solid rgba(246,245,241,.16);border-radius:1.15rem;background:linear-gradient(145deg,rgba(246,245,241,.075),rgba(246,245,241,.025));color:inherit;text-decoration:none;overflow:hidden;transform-style:preserve-3d;transition:border-color .35s}"+
+".site-card__electric-border{position:absolute;z-index:4;inset:0;width:100%;height:100%;border-radius:inherit;opacity:0;pointer-events:none;transition:opacity .15s ease}"+
+".site-card--electric-active .site-card__electric-border{opacity:1}"+
 ".site-card:hover,.site-card:focus-visible{border-color:var(--site-accent);outline:none;will-change:transform}.site-card:hover .site-card__screen,.site-card:focus-visible .site-card__screen{will-change:transform}"+
 ".site-card[data-theme=school]{--site-accent:#8fc8ad}.site-card[data-theme=artist]{--site-accent:#d99ab7}.site-card[data-theme=studio]{--site-accent:#ff624f}.site-card[data-theme=fitness]{--site-accent:#d9ff62}.site-card[data-theme=wedding]{--site-accent:#edc5a7}"+
 ".site-card__screen{position:relative;aspect-ratio:3/2;height:auto;overflow:hidden;border:1px solid rgba(246,245,241,.18);border-radius:.8rem;background:#10100f;box-shadow:inset 0 0 0 5px rgba(255,255,255,.035);isolation:isolate}"+
@@ -26,6 +28,101 @@ const styles = ".web-experiences{position:relative;padding:clamp(5rem,10vw,9rem)
 function WebsiteCard({ site, index }) {
   const cardRef = useRef(null);
   const mediaRef = useRef(null);
+  const electricBorderRef = useRef(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
+  const isElectricActive = isHovered || isKeyboardFocused;
+
+  useEffect(() => {
+    if (!isElectricActive || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const canvas = electricBorderRef.current;
+    const context = canvas && canvas.getContext('2d');
+    if (!canvas || !context) return undefined;
+
+    let frame = 0;
+    let width = 0;
+    let height = 0;
+    let radius = 0;
+    let perimeter = 0;
+
+    const resizeCanvas = () => {
+      const bounds = canvas.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      width = bounds.width;
+      height = bounds.height;
+      radius = Math.min(18, Math.max(0, (Math.min(width, height) - 1) / 2));
+      perimeter = Math.max(1, 2 * (width + height - 2) - 8 * radius + 2 * Math.PI * radius);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    };
+
+    const traceBorder = () => {
+      const x = 0.5;
+      const y = 0.5;
+      const right = width - 0.5;
+      const bottom = height - 0.5;
+
+      context.beginPath();
+      context.moveTo(x + radius, y);
+      context.lineTo(right - radius, y);
+      context.quadraticCurveTo(right, y, right, y + radius);
+      context.lineTo(right, bottom - radius);
+      context.quadraticCurveTo(right, bottom, right - radius, bottom);
+      context.lineTo(x + radius, bottom);
+      context.quadraticCurveTo(x, bottom, x, bottom - radius);
+      context.lineTo(x, y + radius);
+      context.quadraticCurveTo(x, y, x + radius, y);
+      context.closePath();
+    };
+
+    const drawElectricBorder = (time) => {
+      context.clearRect(0, 0, width, height);
+      if (width > 1 && height > 1) {
+        traceBorder();
+        context.lineWidth = 0.8;
+        context.strokeStyle = 'rgba(214, 169, 79, 0.22)';
+        context.setLineDash([]);
+        context.stroke();
+
+        const trailLength = Math.min(38, perimeter * 0.18);
+        const trailGap = Math.max(1, perimeter - trailLength);
+        const pulse = 0.3 + (Math.sin(time * 0.012) + 1) * 0.07;
+
+        traceBorder();
+        context.lineWidth = 1.15;
+        context.strokeStyle = `rgba(225, 180, 86, ${pulse})`;
+        context.shadowColor = 'rgba(225, 180, 86, 0.38)';
+        context.shadowBlur = 4;
+        context.setLineDash([trailLength, trailGap]);
+        context.lineDashOffset = -((time * 0.14) % perimeter);
+        context.stroke();
+
+        traceBorder();
+        context.lineWidth = 0.8;
+        context.strokeStyle = 'rgba(255, 229, 169, 0.58)';
+        context.shadowBlur = 2;
+        context.setLineDash([5, Math.max(1, perimeter - 5)]);
+        context.lineDashOffset = -((time * 0.14 + 7) % perimeter);
+        context.stroke();
+        context.setLineDash([]);
+        context.shadowBlur = 0;
+      }
+
+      frame = window.requestAnimationFrame(drawElectricBorder);
+    };
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    frame = window.requestAnimationFrame(drawElectricBorder);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', resizeCanvas);
+      context.clearRect(0, 0, width, height);
+    };
+  }, [isElectricActive]);
 
   useEffect(() => {
     const card = cardRef.current;
@@ -103,7 +200,8 @@ function WebsiteCard({ site, index }) {
   }, []);
 
   return (
-    <a ref={cardRef} className="site-card" data-theme={site.theme} href={site.url} target="_blank" rel="noreferrer" aria-label={'Open ' + site.name + ' website in a new tab'}>
+    <a ref={cardRef} className={'site-card' + (isElectricActive ? ' site-card--electric-active' : '')} data-theme={site.theme} href={site.url} target="_blank" rel="noreferrer" aria-label={'Open ' + site.name + ' website in a new tab'} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} onFocus={(event) => setIsKeyboardFocused(event.currentTarget.matches(':focus-visible'))} onBlur={() => setIsKeyboardFocused(false)}>
+      <canvas ref={electricBorderRef} className="site-card__electric-border" aria-hidden="true" />
       <div className="site-card__screen" ref={mediaRef}>
         <img className="site-card__image" src={site.image} alt={site.name + ' website preview'} loading="lazy" decoding="async" />
         <span className="site-card__scroll-mask" aria-hidden="true" />
