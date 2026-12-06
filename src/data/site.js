@@ -297,6 +297,7 @@ export const SECTIONS = [
   { id: 'experience', label: 'Experience' },
   { id: 'portfolio', label: 'Portfolio' },
   { id: 'services', label: 'Services' },
+  { id: 'websites', label: 'Websites' },
   { id: 'contact', label: 'Contact' },
 ];
 

@@ -12,6 +12,7 @@ const PREVIEWS = {
   about: PROJECTS[4].image,
   experience: PROJECTS[9].image,
   portfolio: PROJECTS[0].image,
+  websites: './images/websites-menu-preview.png',
   services: PROJECTS[7].image,
   contact: PROJECTS[5].image,
 };

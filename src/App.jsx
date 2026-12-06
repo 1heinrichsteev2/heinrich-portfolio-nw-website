@@ -22,6 +22,7 @@ import Gallery from './sections/Gallery';
 import Experience from './sections/Experience';
 import Portfolio from './sections/Portfolio';
 import Showcase from './sections/Showcase';
+import WebExperiences from './sections/WebExperiences';
 import Statement from './sections/Statement';
 import Contact from './sections/Contact';
 
@@ -153,6 +154,7 @@ export default function App() {
         <Experience />
         <Portfolio onOpen={openProject} />
         <Showcase onOpen={openProject} />
+        <WebExperiences />
         <Statement />
         <Contact />
       </main>
