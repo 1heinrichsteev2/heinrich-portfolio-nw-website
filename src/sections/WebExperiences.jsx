@@ -2,11 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
 const WEBSITES = [
-  { name: 'HTIS', type: 'Education', url: 'https://htis-web-gl.vercel.app/', image: '/images/websites/htis.png', theme: 'school' },
-  { name: "Aishu's World", type: 'Artist portfolio', url: 'https://aishus-world.vercel.app/', image: '/images/websites/aishu.png', theme: 'artist' },
-  { name: 'INKRIOT', type: 'Creative studio', url: 'https://inkriot-website.vercel.app/', image: '/images/websites/inkriot.png', theme: 'studio' },
-  { name: "Lee's Fitness", type: 'Fitness', url: 'https://demo-lees-fitness-website-qnh1.vercel.app/', image: '/images/websites/fitness.png', theme: 'fitness' },
-  { name: 'The Wedding of', type: 'Wedding invitation', url: 'https://wedding-invite-ryev.vercel.app/', image: '/images/websites/wedding.png', theme: 'wedding' },
+  { name: 'HTIS', type: 'Education', url: 'https://htis-web-gl.vercel.app/', image: '/images/websites/htis.png', theme: 'school', labelColor: '#58D68D', labelBorderColor: 'rgba(88,214,141,.42)' },
+  { name: "Aishu's World", type: 'Artist portfolio', url: 'https://aishus-world.vercel.app/', image: '/images/websites/aishu.png', theme: 'artist', labelColor: '#F39A62', labelBorderColor: 'rgba(243,154,98,.42)' },
+  { name: 'INKRIOT', type: 'Creative studio', url: 'https://inkriot-website.vercel.app/', image: '/images/websites/inkriot.png', theme: 'studio', labelColor: '#E8E8E8', labelBorderColor: 'rgba(232,232,232,.38)' },
+  { name: "Lee's Fitness", type: 'Fitness', url: 'https://demo-lees-fitness-website-qnh1.vercel.app/', image: '/images/websites/fitness.png', theme: 'fitness', labelColor: '#F4B400', labelBorderColor: 'rgba(244,180,0,.42)' },
+  { name: 'The Wedding of', type: 'Wedding invitation', url: 'https://wedding-invite-ryev.vercel.app/', image: '/images/websites/wedding.png', theme: 'wedding', labelColor: '#55D6C2', labelBorderColor: 'rgba(85,214,194,.42)' },
+  { name: 'Apex Gym OS 2026', type: 'Fitness', url: 'https://apex-gym-os-2026.vercel.app/', image: '/images/websites/apex-gym-os-2026.png', theme: 'fitness', labelColor: '#FF5147', labelBorderColor: 'rgba(255,81,71,.42)' },
 ];
 
 const styles = ".web-experiences{position:relative;padding:clamp(5rem,10vw,9rem) 0;color:var(--white,#f6f5f1)}"+
@@ -205,7 +206,7 @@ function WebsiteCard({ site, index }) {
       <div className="site-card__screen" ref={mediaRef}>
         <img className="site-card__image" src={site.image} alt={site.name + ' website preview'} loading="lazy" decoding="async" />
         <span className="site-card__scroll-mask" aria-hidden="true" />
-        <span className="site-card__screen-label">Website preview · {String(index + 1).padStart(2, '0')}</span>
+        <span className="site-card__screen-label" style={{ color: site.labelColor, borderColor: site.labelBorderColor }}>Website preview · {String(index + 1).padStart(2, '0')}</span>
       </div>
       <div className="site-card__bottom">
         <span><span className="site-card__name">{site.name}</span><span className="site-card__category">{site.type}</span></span>
