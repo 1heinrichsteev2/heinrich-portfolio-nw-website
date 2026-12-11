@@ -2,12 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
 const WEBSITES = [
-  { name: 'HTIS', type: 'Education', url: 'https://htis-web-gl.vercel.app/', image: '/images/websites/htis.png', theme: 'school', accentColor: '#FFB72B', labelBorderColor: 'rgba(255,183,43,.42)' },
-  { name: "Aishu's World", type: 'Artist portfolio', url: 'https://aishus-world.vercel.app/', image: '/images/websites/aishu.png', theme: 'artist', accentColor: '#FFC34D', labelBorderColor: 'rgba(255,195,77,.42)' },
-  { name: 'INKRIOT', type: 'Creative studio', url: 'https://inkriot-website.vercel.app/', image: '/images/websites/inkriot.png', theme: 'studio', accentColor: '#E75BFF', labelBorderColor: 'rgba(231,91,255,.42)' },
-  { name: "Lee's Fitness", type: 'Fitness', url: 'https://demo-lees-fitness-website-qnh1.vercel.app/', image: '/images/websites/fitness.png', theme: 'fitness', accentColor: '#FFD52A', labelBorderColor: 'rgba(255,213,42,.42)' },
-  { name: 'The Wedding of', type: 'Wedding invitation', url: 'https://wedding-invite-ryev.vercel.app/', image: '/images/websites/wedding.png', theme: 'wedding', accentColor: '#FFC978', labelBorderColor: 'rgba(255,201,120,.42)' },
-  { name: 'Apex Gym OS 2026', type: 'Fitness', url: 'https://apex-gym-os-2026.vercel.app/', image: '/images/websites/apex-gym-os-2026.png', theme: 'fitness', accentColor: '#FF4BDB', labelBorderColor: 'rgba(255,75,219,.42)' },
+  { name: 'HTIS', type: 'Education', url: 'https://htis-web-gl.vercel.app/', image: '/images/websites/htis-v2.png', theme: 'school', accentColor: '#FFB72B', labelBorderColor: 'rgba(255,183,43,.42)' },
+  { name: "Aishu's World", type: 'Artist portfolio', url: 'https://aishus-world.vercel.app/', image: '/images/websites/aishu-v2.png', theme: 'artist', accentColor: '#FFC34D', labelBorderColor: 'rgba(255,195,77,.42)' },
+  { name: 'INKRIOT', type: 'Creative studio', url: 'https://inkriot-website.vercel.app/', image: '/images/websites/inkriot-v2.png', theme: 'studio', accentColor: '#E75BFF', labelBorderColor: 'rgba(231,91,255,.42)' },
+  { name: "Lee's Fitness", type: 'Fitness', url: 'https://demo-lees-fitness-website-qnh1.vercel.app/', image: '/images/websites/fitness-v2.png', theme: 'fitness', accentColor: '#FFD52A', labelBorderColor: 'rgba(255,213,42,.42)' },
+  { name: 'The Wedding of', type: 'Wedding invitation', url: 'https://wedding-invite-ryev.vercel.app/', image: '/images/websites/wedding-v2.png', theme: 'wedding', accentColor: '#FFC978', labelBorderColor: 'rgba(255,201,120,.42)' },
+  { name: 'Apex Gym OS 2026', type: 'Fitness', url: 'https://apex-gym-os-2026.vercel.app/', image: '/images/websites/apex-gym-os-2026-v2.png', theme: 'fitness', accentColor: '#FF4BDB', labelBorderColor: 'rgba(255,75,219,.42)' },
 ];
 
 const styles = ".web-experiences{position:relative;padding:clamp(5rem,10vw,9rem) 0;color:var(--white,#f6f5f1)}"+
