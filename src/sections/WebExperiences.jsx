@@ -2,12 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
 const WEBSITES = [
-  { name: 'HTIS', type: 'Education', url: 'https://htis-web-gl.vercel.app/', image: '/images/websites/htis.png', theme: 'school', labelColor: '#58D68D', labelBorderColor: 'rgba(88,214,141,.42)' },
-  { name: "Aishu's World", type: 'Artist portfolio', url: 'https://aishus-world.vercel.app/', image: '/images/websites/aishu.png', theme: 'artist', labelColor: '#F39A62', labelBorderColor: 'rgba(243,154,98,.42)' },
-  { name: 'INKRIOT', type: 'Creative studio', url: 'https://inkriot-website.vercel.app/', image: '/images/websites/inkriot.png', theme: 'studio', labelColor: '#E8E8E8', labelBorderColor: 'rgba(232,232,232,.38)' },
-  { name: "Lee's Fitness", type: 'Fitness', url: 'https://demo-lees-fitness-website-qnh1.vercel.app/', image: '/images/websites/fitness.png', theme: 'fitness', labelColor: '#F4B400', labelBorderColor: 'rgba(244,180,0,.42)' },
-  { name: 'The Wedding of', type: 'Wedding invitation', url: 'https://wedding-invite-ryev.vercel.app/', image: '/images/websites/wedding.png', theme: 'wedding', labelColor: '#55D6C2', labelBorderColor: 'rgba(85,214,194,.42)' },
-  { name: 'Apex Gym OS 2026', type: 'Fitness', url: 'https://apex-gym-os-2026.vercel.app/', image: '/images/websites/apex-gym-os-2026.png', theme: 'fitness', labelColor: '#FF5147', labelBorderColor: 'rgba(255,81,71,.42)' },
+  { name: 'HTIS', type: 'Education', url: 'https://htis-web-gl.vercel.app/', image: '/images/websites/htis.png', theme: 'school', accentColor: '#FFB72B', labelBorderColor: 'rgba(255,183,43,.42)' },
+  { name: "Aishu's World", type: 'Artist portfolio', url: 'https://aishus-world.vercel.app/', image: '/images/websites/aishu.png', theme: 'artist', accentColor: '#FFC34D', labelBorderColor: 'rgba(255,195,77,.42)' },
+  { name: 'INKRIOT', type: 'Creative studio', url: 'https://inkriot-website.vercel.app/', image: '/images/websites/inkriot.png', theme: 'studio', accentColor: '#E75BFF', labelBorderColor: 'rgba(231,91,255,.42)' },
+  { name: "Lee's Fitness", type: 'Fitness', url: 'https://demo-lees-fitness-website-qnh1.vercel.app/', image: '/images/websites/fitness.png', theme: 'fitness', accentColor: '#FFD52A', labelBorderColor: 'rgba(255,213,42,.42)' },
+  { name: 'The Wedding of', type: 'Wedding invitation', url: 'https://wedding-invite-ryev.vercel.app/', image: '/images/websites/wedding.png', theme: 'wedding', accentColor: '#FFC978', labelBorderColor: 'rgba(255,201,120,.42)' },
+  { name: 'Apex Gym OS 2026', type: 'Fitness', url: 'https://apex-gym-os-2026.vercel.app/', image: '/images/websites/apex-gym-os-2026.png', theme: 'fitness', accentColor: '#FF4BDB', labelBorderColor: 'rgba(255,75,219,.42)' },
 ];
 
 const styles = ".web-experiences{position:relative;padding:clamp(5rem,10vw,9rem) 0;color:var(--white,#f6f5f1)}"+
@@ -23,7 +23,7 @@ const styles = ".web-experiences{position:relative;padding:clamp(5rem,10vw,9rem)
 ".site-card__screen:after{content:'';position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 15%,transparent 85%,rgba(0,0,0,.2))}"+
 ".site-card__scroll-mask{position:absolute;z-index:2;top:0;right:0;bottom:0;width:7px;background:rgba(12,12,12,.3);pointer-events:none}"+
 ".site-card__screen-label{position:absolute;z-index:3;left:.8rem;top:.75rem;padding:.35rem .55rem;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(10,10,10,.65);font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;color:var(--site-accent);backdrop-filter:blur(12px)}"+
-".site-card__bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem .3rem .25rem}.site-card__name{font-size:.95rem;font-weight:700}.site-card__category{display:block;margin-top:.25rem;color:rgba(246,245,241,.48);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}.site-card__arrow{display:grid;width:2.35rem;height:2.35rem;place-items:center;border:1px solid rgba(246,245,241,.2);border-radius:50%;color:var(--site-accent);font-size:1.25rem}"+
+".site-card__bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem .3rem .25rem}.site-card__name{color:#F6F5F1;font-size:.95rem;font-weight:700}.site-card__category{display:block;margin-top:.25rem;color:#F4B400;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}.site-card__arrow{display:grid;width:2.35rem;height:2.35rem;place-items:center;border:1px solid rgba(246,245,241,.2);border-radius:50%;color:#F4B400;font-size:1.25rem}"+
 "@media(max-width:900px){.web-experiences__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.web-experiences__grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.site-card,.site-card__screen{will-change:auto;transition:none}}";
 
 function WebsiteCard({ site, index }) {
@@ -201,12 +201,12 @@ function WebsiteCard({ site, index }) {
   }, []);
 
   return (
-    <a ref={cardRef} className={'site-card' + (isElectricActive ? ' site-card--electric-active' : '')} data-theme={site.theme} href={site.url} target="_blank" rel="noreferrer" aria-label={'Open ' + site.name + ' website in a new tab'} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} onFocus={(event) => setIsKeyboardFocused(event.currentTarget.matches(':focus-visible'))} onBlur={() => setIsKeyboardFocused(false)}>
+    <a ref={cardRef} className={'site-card' + (isElectricActive ? ' site-card--electric-active' : '')} data-theme={site.theme} style={{ '--site-accent': site.accentColor }} href={site.url} target="_blank" rel="noreferrer" aria-label={'Open ' + site.name + ' website in a new tab'} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} onFocus={(event) => setIsKeyboardFocused(event.currentTarget.matches(':focus-visible'))} onBlur={() => setIsKeyboardFocused(false)}>
       <canvas ref={electricBorderRef} className="site-card__electric-border" aria-hidden="true" />
       <div className="site-card__screen" ref={mediaRef}>
         <img className="site-card__image" src={site.image} alt={site.name + ' website preview'} loading="lazy" decoding="async" />
         <span className="site-card__scroll-mask" aria-hidden="true" />
-        <span className="site-card__screen-label" style={{ color: site.labelColor, borderColor: site.labelBorderColor }}>Website preview · {String(index + 1).padStart(2, '0')}</span>
+        <span className="site-card__screen-label" style={{ color: site.accentColor, borderColor: site.labelBorderColor }}>Website preview · {String(index + 1).padStart(2, '0')}</span>
       </div>
       <div className="site-card__bottom">
         <span><span className="site-card__name">{site.name}</span><span className="site-card__category">{site.type}</span></span>
