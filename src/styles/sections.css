@@ -1318,3 +1318,306 @@
   height: 100%;
   object-fit: contain;
 }
+
+/* ---------------- video edits ---------------- */
+.video-edits {
+  overflow: hidden;
+}
+
+.video-edits__head {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: clamp(3rem, 7vh, 5rem);
+}
+
+.video-edits__head .display {
+  max-width: 14ch;
+}
+
+.video-edits__regular {
+  min-height: 11rem;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.55fr) 1fr;
+  align-items: center;
+  margin-bottom: clamp(4rem, 9vh, 7rem);
+}
+
+.video-edits__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--line-soft);
+  padding-bottom: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.video-edits__label-row h3 {
+  font-family: var(--grotesk);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 700;
+}
+
+.video-edits__label-row span {
+  color: var(--white-faint);
+  font-family: var(--grotesk);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.video-edits__coming {
+  color: var(--white-dim);
+  font-family: var(--grotesk);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  letter-spacing: 0.02em;
+}
+
+.video-edits__regular .video-edits__label-row {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+.video-edits__regular .video-edits__label-row span {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.video-edits__ai {
+  min-width: 0;
+}
+
+.video-carousel {
+  --spacing: clamp(180px, 22vw, 330px);
+  position: relative;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.video-carousel:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 8px;
+}
+
+.video-carousel__stage {
+  position: relative;
+  height: clamp(430px, 52vw, 620px);
+  perspective: 1100px;
+  perspective-origin: 50% 48%;
+  overflow: hidden;
+}
+
+.video-card {
+  --position: 0;
+  --rotate: 0deg;
+  --depth: 0px;
+  --scale: 1;
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: clamp(280px, 31vw, 430px);
+  aspect-ratio: 16 / 10;
+  transform:
+    translate(-50%, -50%)
+    translateX(calc(var(--position) * var(--spacing)))
+    translateZ(var(--depth))
+    rotateY(var(--rotate))
+    scale(var(--scale));
+  transition:
+    transform 700ms var(--ease),
+    opacity 400ms var(--ease),
+    filter 400ms var(--ease);
+  will-change: transform;
+  filter: saturate(0.82);
+  transform-style: preserve-3d;
+}
+
+.video-card:not(.is-active) {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.video-card[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+.video-carousel.is-dragging .video-card {
+  transition: opacity 180ms var(--ease), filter 180ms var(--ease);
+}
+
+.video-card__select,
+.video-card__media,
+.video-card__idle {
+  width: 100%;
+  height: 100%;
+}
+
+.video-card__select {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  background: var(--graphite);
+  padding: 0;
+}
+
+.video-card.is-active .video-card__select {
+  border-color: rgba(244, 180, 0, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.video-card__media {
+  object-fit: cover;
+  background: #11110f;
+}
+
+.video-card__idle {
+  display: grid;
+  place-items: end start;
+  background:
+    linear-gradient(145deg, rgba(244, 180, 0, 0.12), transparent 58%),
+    var(--graphite);
+}
+
+.video-card__idle::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border: 1px solid var(--line-soft);
+  transform: rotate(-4deg);
+}
+
+.video-card__index {
+  position: relative;
+  z-index: 2;
+  padding: 1rem;
+  color: var(--white-faint);
+  font-family: var(--grotesk);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.video-card__meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 1.1rem);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.video-card__count {
+  display: block;
+  color: var(--gold);
+  font-family: var(--grotesk);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.35rem;
+}
+
+.video-card__title {
+  max-width: 24rem;
+  font-family: var(--grotesk);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  line-height: 1.2;
+}
+
+.video-card__mute {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  color: var(--white);
+  font-family: var(--grotesk);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.video-card__mute:hover {
+  border-color: var(--gold);
+  background: rgba(244, 180, 0, 0.08);
+}
+
+.video-carousel__controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.video-carousel__controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding-inline: 1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  color: var(--white-dim);
+  font-family: var(--grotesk);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.video-carousel__controls button:hover {
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+@media (max-width: 700px) {
+  .video-edits__head {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .video-edits__regular {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: 2.5rem;
+  }
+
+  .video-edits__label-row {
+    margin-bottom: 0.8rem;
+  }
+
+  .video-carousel {
+    --spacing: 58vw;
+  }
+
+  .video-carousel__stage {
+    height: 410px;
+  }
+
+  .video-card {
+    width: min(78vw, 340px);
+  }
+
+  .video-card__meta {
+    top: calc(100% + 0.8rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-card,
+  .video-card__mute,
+  .video-carousel__controls button {
+    transition-duration: 0.01ms;
+  }
+}

@@ -14,6 +14,7 @@ const PREVIEWS = {
   portfolio: PROJECTS[0].image,
   websites: './images/websites-menu-preview.png',
   services: PROJECTS[7].image,
+  'video-edits': PROJECTS[2].image,
   contact: PROJECTS[5].image,
 };
 

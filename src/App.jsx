@@ -19,6 +19,7 @@ import About from './sections/About';
 import Services from './sections/Services';
 import SelectedWork from './sections/SelectedWork';
 import Gallery from './sections/Gallery';
+import VideoEdits from './sections/VideoEdits';
 import Experience from './sections/Experience';
 import Portfolio from './sections/Portfolio';
 import Showcase from './sections/Showcase';
@@ -151,6 +152,7 @@ export default function App() {
         <Services />
         <SelectedWork onOpen={openProject} />
         <Gallery />
+        <VideoEdits />
         <Experience />
         <Portfolio onOpen={openProject} />
         <Showcase onOpen={openProject} />
