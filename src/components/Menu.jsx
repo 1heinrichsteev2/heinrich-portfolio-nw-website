@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PERSON, SECTIONS, PROJECTS } from '../data/site';
 import { scrollToSection, stopScroll, startScroll } from '../hooks/useSmoothScroll';
@@ -35,7 +35,12 @@ const item = {
 export default function Menu({ open, onClose, active }) {
   const [hovered, setHovered] = useState(null);
   const closeRef = useRef(null);
+  const menuRef = useRef(null);
   const { touch, reducedMotion } = useDeviceProfile();
+
+  useLayoutEffect(() => {
+    if (open && menuRef.current) menuRef.current.scrollTop = 0;
+  }, [open]);
 
   useEffect(() => {
     if (open) {
@@ -64,7 +69,9 @@ export default function Menu({ open, onClose, active }) {
     <AnimatePresence>
       {open && (
         <motion.nav
+          ref={menuRef}
           className="menu"
+          data-lenis-prevent
           aria-label="Main"
           initial="closed"
           animate="open"

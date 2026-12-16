@@ -289,10 +289,16 @@
 .menu {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: var(--z-menu);
   background: var(--charcoal);
   display: flex;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 .menu__bg {
@@ -322,12 +328,20 @@
 .menu__inner {
   position: relative;
   z-index: 2;
+  align-self: flex-start;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: clamp(2.5rem, 7vh, 5rem);
   width: 100%;
-  padding-block: clamp(5rem, 12vh, 8rem);
+  padding-top: max(
+    clamp(2.5rem, 6vh, 3.5rem),
+    calc(env(safe-area-inset-top, 0px) + 2.75rem)
+  );
+  padding-bottom: max(
+    clamp(2.5rem, 6vh, 3.5rem),
+    calc(env(safe-area-inset-bottom, 0px) + 2.875rem)
+  );
 }
 
 .menu__list {
@@ -359,6 +373,7 @@
 
 .menu__link {
   display: block;
+  padding-block: 0.16em;
   color: var(--white);
   transition: color 0.4s var(--ease), transform 0.6s var(--ease);
   transform-origin: left center;
@@ -406,7 +421,7 @@
 }
 
 .menu__close-wrap {
-  position: absolute;
+  position: fixed;
   top: clamp(1rem, 2.4vh, 1.9rem);
   right: var(--gutter);
   z-index: 3;
