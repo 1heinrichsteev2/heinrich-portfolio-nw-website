@@ -143,6 +143,10 @@
   transition: filter 0.6s var(--ease);
 }
 
+.card__img--contain {
+  object-fit: contain;
+}
+
 .card:hover .card__img {
   filter: saturate(1.08) contrast(1.05);
 }

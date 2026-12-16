@@ -25,11 +25,16 @@ export default function PortfolioCard({ project, index, onOpen }) {
     const card = cardRef.current;
     const media = mediaRef.current;
     if (!card || !media || touch || reducedMotion) return undefined;
+    const preserveArtwork = project.imageFit === 'contain';
 
     const rotX = gsap.quickTo(card, 'rotationX', { duration: 0.9, ease: 'elastic.out(1, 0.55)' });
     const rotY = gsap.quickTo(card, 'rotationY', { duration: 0.9, ease: 'elastic.out(1, 0.55)' });
-    const moveX = gsap.quickTo(media, 'x', { duration: 1.1, ease: 'elastic.out(1, 0.45)' });
-    const moveY = gsap.quickTo(media, 'y', { duration: 1.1, ease: 'elastic.out(1, 0.45)' });
+    const moveX = preserveArtwork
+      ? null
+      : gsap.quickTo(media, 'x', { duration: 1.1, ease: 'elastic.out(1, 0.45)' });
+    const moveY = preserveArtwork
+      ? null
+      : gsap.quickTo(media, 'y', { duration: 1.1, ease: 'elastic.out(1, 0.45)' });
 
     const onMove = (e) => {
       const r = card.getBoundingClientRect();
@@ -37,22 +42,30 @@ export default function PortfolioCard({ project, index, onOpen }) {
       const py = (e.clientY - r.top) / r.height - 0.5;
       rotY(px * 13);
       rotX(-py * 13);
-      moveX(px * -26);
-      moveY(py * -26);
+      if (moveX && moveY) {
+        moveX(px * -26);
+        moveY(py * -26);
+      }
     };
 
     const onEnter = () => {
       gsap.to(card, { scale: 1.015, duration: 0.6, ease: 'power3.out' });
-      gsap.to(media, { scale: 1.08, duration: 0.9, ease: 'power3.out' });
+      if (!preserveArtwork) {
+        gsap.to(media, { scale: 1.08, duration: 0.9, ease: 'power3.out' });
+      }
     };
 
     const onLeave = () => {
       rotX(0);
       rotY(0);
-      moveX(0);
-      moveY(0);
+      if (moveX && moveY) {
+        moveX(0);
+        moveY(0);
+      }
       gsap.to(card, { scale: 1, duration: 0.7, ease: 'power3.out' });
-      gsap.to(media, { scale: 1, duration: 0.9, ease: 'power3.out' });
+      if (!preserveArtwork) {
+        gsap.to(media, { scale: 1, duration: 0.9, ease: 'power3.out' });
+      }
     };
 
     card.addEventListener('mousemove', onMove);
@@ -64,7 +77,7 @@ export default function PortfolioCard({ project, index, onOpen }) {
       card.removeEventListener('mouseleave', onLeave);
       gsap.killTweensOf([card, media]);
     };
-  }, [touch, reducedMotion]);
+  }, [touch, reducedMotion, project.imageFit]);
 
   return (
     <article className="card-slot">
@@ -82,7 +95,7 @@ export default function PortfolioCard({ project, index, onOpen }) {
         <span className="card__frame">
           <img
             ref={mediaRef}
-            className="card__img"
+            className={`card__img${project.imageFit === 'contain' ? ' card__img--contain' : ''}`}
             src={project.image}
             alt={`${project.title} — ${project.category}`}
             loading="lazy"
@@ -92,7 +105,9 @@ export default function PortfolioCard({ project, index, onOpen }) {
         </span>
 
         <span className="card__meta">
-          <span className="card__index">{String(index + 1).padStart(2, '0')}</span>
+          <span className="card__index">
+            {project.displayNumber || String(index + 1).padStart(2, '0')}
+          </span>
           <span className="card__text">
             <span className="card__title">{project.title}</span>
             <span className="card__cat">{project.category}</span>
